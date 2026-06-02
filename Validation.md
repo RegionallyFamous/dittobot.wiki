@@ -6,6 +6,7 @@ Dittobot's main quality check is deterministic and model-free. The release suite
 
 ```bash
 python3 scripts/validate_skill.py
+python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
 python3 scripts/regression_100.py
 python3 -m py_compile scripts/*.py
 ```
@@ -14,9 +15,12 @@ Expected results include:
 
 ```text
 Skill repo validation passed.
+Public copy check passed.
 VALIDATOR SELF-TESTS: PASS
 TOTAL: 100/100 passed
 ```
+
+`public_copy_check.py` is repo-only release hygiene. It protects the README and repo description from stiff marketing mush, missing in-process examples, and awkward public phrases such as "committee paste." It is intentionally not part of the installed skill package.
 
 ## Lab Tool Smoke Checks
 
@@ -77,4 +81,3 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-in
 ## What The Suite Covers
 
 The 100 primary fixtures cover corporate slop, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, and no-dash constraints.
-

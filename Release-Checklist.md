@@ -11,6 +11,7 @@ Update `CHANGELOG.md` and any relevant README/wiki links.
 ```bash
 PLUGIN_VERSION=0.2.0
 python3 scripts/validate_skill.py
+python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
 python3 scripts/regression_100.py
 python3 scripts/audit.py --source "I think notice may be due in 10 days." --rewrite "I think notice may be due in 10 days." --preserve-uncertainty --protected "10 days"
 python3 scripts/rewrite_report.py --source "I think notice may be due in 10 days." --rewrite "I think notice may be due in 10 days." --protected "10 days" --preserve-uncertainty
@@ -83,4 +84,3 @@ git push origin "v$PLUGIN_VERSION"
 Attach or quote the deterministic scorecard. Mention live smoke tests separately from deterministic release proof.
 
 `main` may be ahead of the latest tagged release. Use releases when you want a stable install point; use `main` when you want the newest improvements.
-
