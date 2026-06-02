@@ -66,7 +66,7 @@ python3 scripts/scorecard.py
 For plugin package checks:
 
 ```bash
-PLUGIN_VERSION=0.2.1
+PLUGIN_VERSION=0.2.2
 python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator ""
 python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION"
 ```
