@@ -1,6 +1,6 @@
 # Release Checklist
 
-Dittobot releases should be boring, tagged, and validated.
+Youish releases should be boring, tagged, and validated.
 
 ## 1. Update Release Notes
 
@@ -16,16 +16,16 @@ python3 scripts/check_marketplace.py --version "$PLUGIN_VERSION"
 python3 -m py_compile scripts/*.py
 tmpdir="$(mktemp -d)"
 mkdir -p "$tmpdir/codex-skills"
-ln -s "$(pwd)" "$tmpdir/codex-skills/dittobot"
-python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot"
-python3 scripts/install.py --install-dir "$tmpdir/codex-skills/dittobot-installed"
-python3 scripts/install.py --copy --install-dir "$tmpdir/codex-skills/dittobot-installed-copy"
-python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-installed-copy"
+ln -s "$(pwd)" "$tmpdir/codex-skills/youish"
+python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish"
+python3 scripts/install.py --install-dir "$tmpdir/codex-skills/youish-installed"
+python3 scripts/install.py --copy --install-dir "$tmpdir/codex-skills/youish-installed-copy"
+python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish-installed-copy"
 bash -n install.sh
-archive="$tmpdir/dittobot.tar.gz"
+archive="$tmpdir/youish.tar.gz"
 tar -czf "$archive" --exclude .git --exclude dist -C "$(dirname "$PWD")" "$(basename "$PWD")"
-DITTOBOT_ARCHIVE_URL="file://$archive" bash install.sh --install-dir "$tmpdir/codex-skills/dittobot-one-line"
-python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-one-line"
+YOUISH_ARCHIVE_URL="file://$archive" bash install.sh --install-dir "$tmpdir/codex-skills/youish-one-line"
+python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish-one-line"
 ```
 
 The release builder runs skill validation, the 100-case regression suite, plugin package checks, skill/plugin ZIP checks, scorecard generation, checksum writing, and exact asset verification.
@@ -43,7 +43,7 @@ python3 scripts/live_eval.py --print-prompts --prompt-mode source_only --limit 2
 python3 scripts/live_eval.py --prompt-mode source_only --limit 5
 python3 scripts/live_eval.py --limit 10 --save-jsonl live-eval-results.local.jsonl
 python3 scripts/live_report.py live-eval-results.local.jsonl --fail-under 0.95
-python3 scripts/scorecard.py --transcript live-eval-results.local.jsonl --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION" --fail-under-score 0.95
+python3 scripts/scorecard.py --transcript live-eval-results.local.jsonl --plugin-dir dist/youish-plugin --version "$PLUGIN_VERSION" --fail-under-score 0.95
 ```
 
 For exploratory transcript rollups where failures should still produce a report, use `--fail-under-score 0` and do not describe the result as a passing quality score.
@@ -72,12 +72,12 @@ Confirm GitHub's skill publisher is warning-free and the release-tag ruleset is 
 
 ```bash
 gh skill publish --dry-run skills
-gh api repos/RegionallyFamous/dittobot/rulesets --jq '.[] | select(.target == "tag") | .name'
+gh api repos/RegionallyFamous/youish/rulesets --jq '.[] | select(.target == "tag") | .name'
 ```
 
 ```bash
 PLUGIN_VERSION=X.Y.Z
-git tag -a "v$PLUGIN_VERSION" -m "Dittobot v$PLUGIN_VERSION"
+git tag -a "v$PLUGIN_VERSION" -m "Youish v$PLUGIN_VERSION"
 git push origin "v$PLUGIN_VERSION"
 ```
 
@@ -88,13 +88,13 @@ Create the release as a draft, upload assets, then publish it. This lets GitHub 
 ```bash
 PLUGIN_VERSION=X.Y.Z
 gh release create "v$PLUGIN_VERSION" \
-  "dist/release-v$PLUGIN_VERSION/dittobot-skill-v$PLUGIN_VERSION.zip" \
-  "dist/release-v$PLUGIN_VERSION/dittobot-plugin-v$PLUGIN_VERSION.zip" \
-  "dist/release-v$PLUGIN_VERSION/dittobot-scorecard-v$PLUGIN_VERSION.json" \
+  "dist/release-v$PLUGIN_VERSION/youish-skill-v$PLUGIN_VERSION.zip" \
+  "dist/release-v$PLUGIN_VERSION/youish-plugin-v$PLUGIN_VERSION.zip" \
+  "dist/release-v$PLUGIN_VERSION/youish-scorecard-v$PLUGIN_VERSION.json" \
   "dist/release-v$PLUGIN_VERSION/SHA256SUMS" \
   --verify-tag \
   --fail-on-no-commits \
-  --title "Dittobot v$PLUGIN_VERSION" \
+  --title "Youish v$PLUGIN_VERSION" \
   --generate-notes \
   --draft
 

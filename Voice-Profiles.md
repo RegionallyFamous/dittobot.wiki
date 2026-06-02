@@ -2,7 +2,7 @@
 
 Voice profiles transfer editing taste, not old facts.
 
-A good profile helps Dittobot preserve the writer's usual choices: directness, humor, sentence shape, punctuation habits, things to avoid, and lines that should not be smoothed away. It must not leak old project facts into a new draft.
+A good profile helps Youish preserve the writer's usual choices: directness, humor, sentence shape, punctuation habits, things to avoid, and lines that should not be smoothed away. It must not leak old project facts into a new draft.
 
 ## Build A Profile
 
@@ -38,7 +38,7 @@ Use lightweight fences when a draft has material that must survive.
 [[boundary: casual Slack voice does not apply to the customer notice]]
 ```
 
-Dittobot treats these as private ledger entries and removes the markup from the rewrite unless asked to preserve it.
+Youish treats these as private ledger entries and removes the markup from the rewrite unless asked to preserve it.
 
 ## When Not To Use A Profile
 

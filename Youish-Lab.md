@@ -1,6 +1,6 @@
-# Dittobot Lab
+# Youish Lab
 
-Dittobot is intentionally small in normal use, but the repo ships a lab bench for people who want to prove the editor is behaving.
+Youish is intentionally small in normal use, but the repo ships a lab bench for people who want to prove the editor is behaving.
 
 ## Audit A Rewrite
 
@@ -40,7 +40,7 @@ python3 scripts/case_lab.py \
   --must "redacted"
 ```
 
-The workflow is simple: find a failure, audit it, convert it into a case, then teach Dittobot once instead of repeating the same warning forever.
+The workflow is simple: find a failure, audit it, convert it into a case, then teach Youish once instead of repeating the same warning forever.
 
 ## Probe Voice Signals
 
@@ -52,5 +52,5 @@ python3 scripts/voice_probe.py samples/*.local.md
 
 ## Keep The Lab Out Of Normal Use
 
-The lab exists for validation, debugging, and regression design. Normal Dittobot use should stay light: paste the draft, let the skill preserve voice and facts, and return the rewrite.
+The lab exists for validation, debugging, and regression design. Normal Youish use should stay light: paste the draft, let the skill preserve voice and facts, and return the rewrite.
 

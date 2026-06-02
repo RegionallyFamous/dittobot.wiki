@@ -1,13 +1,13 @@
 # Live Eval And Scorecards
 
-Dittobot has two proof surfaces:
+Youish has two proof surfaces:
 
 - deterministic scorecards over the 100-case fixture suite;
 - optional sampled live-model smoke tests.
 
 Do not confuse them. The deterministic scorecard is reproducible release proof. Live eval is a bounded smoke test against one model/API configuration.
 
-The deterministic scorecard proves rule-following, not literary taste. It checks the constraints Dittobot claims to protect: facts, uncertainty, length, format, package integrity, and anti-generic behavior.
+The deterministic scorecard proves rule-following, not literary taste. It checks the constraints Youish claims to protect: facts, uncertainty, length, format, package integrity, and anti-generic behavior.
 
 ## Inspect Cases Without API Calls
 
@@ -68,7 +68,7 @@ For plugin package checks:
 ```bash
 PLUGIN_VERSION=X.Y.Z
 python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator ""
-python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION"
+python3 scripts/scorecard.py --plugin-dir dist/youish-plugin --version "$PLUGIN_VERSION"
 ```
 
 The deterministic scorecard should stay perfect before release.
@@ -78,7 +78,7 @@ The deterministic scorecard should stay perfect before release.
 ```bash
 python3 scripts/scorecard.py \
   --transcript live-eval-results.local.jsonl \
-  --plugin-dir dist/dittobot-plugin \
+  --plugin-dir dist/youish-plugin \
   --version "$PLUGIN_VERSION" \
   --fail-under-score 0.95
 ```
