@@ -9,7 +9,7 @@ Update `CHANGELOG.md` and any relevant README/wiki links.
 ## 2. Run Local Validation
 
 ```bash
-PLUGIN_VERSION=0.2.4
+PLUGIN_VERSION=0.2.6  # replace with the release being prepared
 python3 scripts/build_release_assets.py --version "$PLUGIN_VERSION"
 python3 scripts/check_release_assets.py "dist/release-v$PLUGIN_VERSION" --version "$PLUGIN_VERSION"
 python3 scripts/check_marketplace.py --version "$PLUGIN_VERSION"
@@ -62,7 +62,7 @@ Wait for GitHub Actions to pass.
 ## 6. Run Plugin Validator When Available
 
 ```bash
-PLUGIN_VERSION=0.2.4
+PLUGIN_VERSION=0.2.6  # replace with the release being prepared
 python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator path/to/validate_plugin.py --require-validator
 ```
 
@@ -76,7 +76,7 @@ gh api repos/RegionallyFamous/dittobot/rulesets --jq '.[] | select(.target == "t
 ```
 
 ```bash
-PLUGIN_VERSION=0.2.4
+PLUGIN_VERSION=0.2.6  # replace with the release being prepared
 git tag -a "v$PLUGIN_VERSION" -m "Dittobot v$PLUGIN_VERSION"
 git push origin "v$PLUGIN_VERSION"
 ```
@@ -86,7 +86,7 @@ git push origin "v$PLUGIN_VERSION"
 Create the release:
 
 ```bash
-PLUGIN_VERSION=0.2.4
+PLUGIN_VERSION=0.2.6  # replace with the release being prepared
 gh release create "v$PLUGIN_VERSION" \
   "dist/release-v$PLUGIN_VERSION/dittobot-skill-v$PLUGIN_VERSION.zip" \
   "dist/release-v$PLUGIN_VERSION/dittobot-plugin-v$PLUGIN_VERSION.zip" \

@@ -5,15 +5,16 @@ The best install path is not always the best discovery path. Installation should
 ## Current Public Paths
 
 - **Codex `$skill-installer`:** fastest setup from inside Codex.
-- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.4`.
-- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.4`, then `codex plugin add dittobot@dittobot`.
-- **Release ZIP:** `dittobot-skill-v0.2.4.zip` is attached to the GitHub release for upload-style skill surfaces.
+- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.6`.
+- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.6`, then `codex plugin add dittobot@dittobot`.
+- **Open skills CLI:** broader skill-ecosystem path via `npx skills add RegionallyFamous/dittobot`.
+- **Release ZIP:** `dittobot-skill-v0.2.6.zip` is attached to the GitHub release for upload-style skill surfaces.
 - **Terminal installer:** release-pinned by default, inspectable, no `sudo`, optional archive SHA verification, and useful when `$skill-installer` is unavailable.
-- **Plugin ZIP:** `dittobot-plugin-v0.2.4.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **Plugin ZIP:** `dittobot-plugin-v0.2.6.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
 
 ## Directory Status
 
-Checked on June 2, 2026:
+Point-in-time status checked on June 2, 2026. Re-check before citing this table in release notes, docs, or public posts because third-party directories move around.
 
 | Directory | Status | Notes |
 | --- | --- | --- |
@@ -24,7 +25,7 @@ Checked on June 2, 2026:
 | SkillsMD | Submitter email required | The site has a submit modal, but it asks for an email address. |
 | OmniSkill | Blocked by site API | The submit API returned a 403 restricted-network response. |
 | OpenAgentSkill | Blocked for now | The submit form requires at least 3 GitHub stars. |
-| skills.sh | No direct submit form found | Best path is to let usage index it via `npx skills add RegionallyFamous/dittobot`. |
+| skills.sh | Usage-indexed | Best path is to let installs index it via `npx skills add RegionallyFamous/dittobot`. Add repo customization when the listing is active. |
 
 ## Plugin Direction
 
@@ -33,8 +34,8 @@ OpenAI currently frames skills as the authoring format and plugins as the reusab
 For release builds:
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.2.4
-python3 scripts/check_release_assets.py dist/release-v0.2.4 --version 0.2.4
+python3 scripts/build_release_assets.py --version 0.2.6
+python3 scripts/check_release_assets.py dist/release-v0.2.6 --version 0.2.6
 ```
 
 ## Reference Links

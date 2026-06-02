@@ -6,6 +6,24 @@ Dittobot's public promise is simple: paste messy writing and get a tighter versi
 
 ## Pages
 
+## Most Users Only Need This
+
+Open Codex, install Dittobot from the repo, start a new session, and paste the messy draft.
+
+```text
+Use $skill-installer to install Dittobot from GitHub repo RegionallyFamous/dittobot. Use path "." and install it as "dittobot".
+```
+
+Then:
+
+```text
+Use $dittobot on this:
+
+[paste the messy draft]
+```
+
+That is the product. The rest of this wiki is the receipts drawer: validation, packaging, release checks, and failure-proofing.
+
 If you only want rewrites, use [Install](Install). If you want to inspect the quality claims, start with [Validation](Validation), [Dittobot Lab](Dittobot-Lab), and [Voice Profiles](Voice-Profiles).
 
 - [Install](Install): one-line install, pinned installs, release ZIPs, clone, symlink, copy install, verify, and local package builds.
@@ -19,7 +37,7 @@ If you only want rewrites, use [Install](Install). If you want to inspect the qu
 
 ## Principle
 
-Keep normal Dittobot use light. The scripts and pages here are for maintainers, testers, and people turning real failures into regression coverage. Most users should only need:
+Keep normal Dittobot use light. The scripts and pages here are for maintainers, testers, and people turning real failures into regression coverage.
 
 ```text
 Use $dittobot on this:
