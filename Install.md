@@ -29,7 +29,7 @@ The built-in installer handles the GitHub download and places the skill in the a
 Use this if you prefer Terminal or if `$skill-installer` is not available:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.2/install.sh | DITTOBOT_REF=v0.2.2 bash
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.4/install.sh | DITTOBOT_REF=v0.2.4 bash
 ```
 
 The script downloads the tagged GitHub archive, installs a copy into the Codex user skills folder, backs up an existing Dittobot install if needed, and runs the install verifier. It does not use `sudo`.
@@ -43,15 +43,15 @@ curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/main/inst
 If you want to inspect the script first:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.2/install.sh
+curl -fsSLO https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.4/install.sh
 less install.sh
-DITTOBOT_REF=v0.2.2 bash install.sh
+DITTOBOT_REF=v0.2.4 bash install.sh
 ```
 
 To install somewhere custom:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.2/install.sh | DITTOBOT_REF=v0.2.2 bash -s -- --install-dir "$HOME/.agents/skills/dittobot"
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/v0.2.4/install.sh | DITTOBOT_REF=v0.2.4 bash -s -- --install-dir "$HOME/.agents/skills/dittobot"
 ```
 
 ## Clone
@@ -126,7 +126,7 @@ Normal Dittobot use does not run or load the scripts or references.
 GitHub CLI's skill commands are useful when you want an explicit release pin:
 
 ```bash
-gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.2
+gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.4
 ```
 
 To install the newest repo state instead of a tagged release, omit the version:
@@ -148,27 +148,28 @@ Use `gh skill update --unpin dittobot` only when you want the install to move to
 Dittobot also ships repo plugin marketplace metadata. To add it as a plugin source in Codex:
 
 ```bash
-codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.2
+codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.4
+codex plugin add dittobot@dittobot
 ```
 
-Then open the Codex plugin directory, choose the Dittobot marketplace source, and install the plugin. The bundled skill becomes available after plugin install.
+The bundled skill becomes available after plugin install.
 
 ## Uploadable Skill ZIP
 
-Download `dittobot-skill-v0.2.2.zip` from the [v0.2.2 release](https://github.com/RegionallyFamous/dittobot/releases/tag/v0.2.2). Use this for skill surfaces that support local ZIP uploads.
+Download `dittobot-skill-v0.2.4.zip` from the [v0.2.4 release](https://github.com/RegionallyFamous/dittobot/releases/tag/v0.2.4). Use this for skill surfaces that support local ZIP uploads.
 
 Verify the asset:
 
 ```bash
-gh release download v0.2.2 --repo RegionallyFamous/dittobot --pattern 'dittobot-skill-v0.2.2.zip' --pattern 'SHA256SUMS'
-grep 'dittobot-skill-v0.2.2.zip' SHA256SUMS | shasum -a 256 -c -
+gh release download v0.2.4 --repo RegionallyFamous/dittobot --pattern 'dittobot-skill-v0.2.4.zip' --pattern 'SHA256SUMS'
+grep 'dittobot-skill-v0.2.4.zip' SHA256SUMS | shasum -a 256 -c -
 ```
 
 ## Build Local Release Packages
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.2.2
-python3 scripts/check_release_assets.py dist/release-v0.2.2 --version 0.2.2
+python3 scripts/build_release_assets.py --version 0.2.4
+python3 scripts/check_release_assets.py dist/release-v0.2.4 --version 0.2.4
 ```
 
 The release directory contains the skill ZIP, plugin ZIP, public scorecard JSON, and `SHA256SUMS`. The plugin package contains `.codex-plugin/plugin.json`, Codex UI metadata, icon assets, and the installable skill under `skills/dittobot/`.

@@ -5,11 +5,11 @@ The best install path is not always the best discovery path. Installation should
 ## Current Public Paths
 
 - **Codex `$skill-installer`:** fastest setup from inside Codex.
-- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.2`.
-- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.2`.
-- **Release ZIP:** `dittobot-skill-v0.2.2.zip` is attached to the GitHub release for upload-style skill surfaces.
+- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.4`.
+- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.4`, then `codex plugin add dittobot@dittobot`.
+- **Release ZIP:** `dittobot-skill-v0.2.4.zip` is attached to the GitHub release for upload-style skill surfaces.
 - **Terminal installer:** release-pinned by default, inspectable, no `sudo`, optional archive SHA verification, and useful when `$skill-installer` is unavailable.
-- **Plugin ZIP:** `dittobot-plugin-v0.2.2.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **Plugin ZIP:** `dittobot-plugin-v0.2.4.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
 
 ## Directory Status
 
@@ -33,8 +33,8 @@ OpenAI currently frames skills as the authoring format and plugins as the reusab
 For release builds:
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.2.2
-python3 scripts/check_release_assets.py dist/release-v0.2.2 --version 0.2.2
+python3 scripts/build_release_assets.py --version 0.2.4
+python3 scripts/check_release_assets.py dist/release-v0.2.4 --version 0.2.4
 ```
 
 ## Reference Links
