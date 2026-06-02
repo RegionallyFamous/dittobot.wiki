@@ -26,7 +26,8 @@ Point-in-time status checked on June 2, 2026 before the Youish rename. Re-check 
 | SkillsMD | Submitter email required | The site has a submit modal, but it asks for an email address. |
 | OmniSkill | Blocked by site API | The submit API returned a 403 restricted-network response. |
 | OpenAgentSkill | Blocked for now | The submit form requires at least 3 GitHub stars. |
-| skills.sh | Usage-indexed | Best path is to let installs index it via `npx skills add RegionallyFamous/youish`. Add repo customization when the listing is active. |
+| GitHub skill search | Not indexed yet | `gh skill preview RegionallyFamous/youish youish@v0.3.0` works, but `gh skill search youish --owner RegionallyFamous` returned no results immediately after release. |
+| skills.sh | Not indexed yet | `npx skills add RegionallyFamous/youish` works, but `https://skills.sh/api/search?q=youish` returned no results immediately after release. |
 
 ## Plugin Direction
 
