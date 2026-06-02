@@ -23,4 +23,3 @@ Use $dittobot on this:
 
 [paste the messy draft]
 ```
-
