@@ -7,7 +7,7 @@ Dittobot's main quality check is deterministic and model-free. The release suite
 ```bash
 python3 scripts/validate_skill.py
 python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
-python3 scripts/check_marketplace.py --version 0.2.6
+python3 scripts/check_marketplace.py --version 0.2.7
 python3 scripts/regression_100.py
 python3 -m py_compile scripts/*.py
 ```
@@ -66,7 +66,7 @@ python3 scripts/failure_fixture.py \
 ## Package And Install Checks
 
 ```bash
-PLUGIN_VERSION=0.2.6
+PLUGIN_VERSION=0.2.7
 python3 scripts/build_release_assets.py --version "$PLUGIN_VERSION"
 python3 scripts/check_release_assets.py "dist/release-v$PLUGIN_VERSION" --version "$PLUGIN_VERSION"
 

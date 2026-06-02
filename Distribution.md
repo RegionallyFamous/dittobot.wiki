@@ -5,12 +5,13 @@ The best install path is not always the best discovery path. Installation should
 ## Current Public Paths
 
 - **Codex `$skill-installer`:** fastest setup from inside Codex.
-- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.6`.
-- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.6`, then `codex plugin add dittobot@dittobot`.
+- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot dittobot --agent codex --scope user --pin v0.2.7`.
+- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.7`, then `codex plugin add dittobot@dittobot`.
 - **Open skills CLI:** broader skill-ecosystem path via `npx skills add RegionallyFamous/dittobot`.
-- **Release ZIP:** `dittobot-skill-v0.2.6.zip` is attached to the GitHub release for upload-style skill surfaces.
+- **Release ZIP:** `dittobot-skill-v0.2.7.zip` is attached to the GitHub release for upload-style skill surfaces.
 - **Terminal installer:** release-pinned by default, inspectable, no `sudo`, optional archive SHA verification, and useful when `$skill-installer` is unavailable.
-- **Plugin ZIP:** `dittobot-plugin-v0.2.6.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **Plugin ZIP:** `dittobot-plugin-v0.2.7.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **Immutable GitHub releases:** enabled for the repo so published release assets cannot be silently replaced.
 
 ## Directory Status
 
@@ -34,8 +35,8 @@ OpenAI currently frames skills as the authoring format and plugins as the reusab
 For release builds:
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.2.6
-python3 scripts/check_release_assets.py dist/release-v0.2.6 --version 0.2.6
+python3 scripts/build_release_assets.py --version 0.2.7
+python3 scripts/check_release_assets.py dist/release-v0.2.7 --version 0.2.7
 ```
 
 ## Reference Links
