@@ -34,6 +34,12 @@ curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/main/inst
 
 The script downloads the current GitHub archive, installs a copy into the Codex user skills folder, backs up an existing Dittobot install if needed, and runs the install verifier. It does not use `sudo`.
 
+For a pinned release install:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/dittobot/main/install.sh | DITTOBOT_REF=v0.2.0 bash
+```
+
 If you want to inspect the script first:
 
 ```bash
@@ -115,57 +121,42 @@ The terminal installer's copy mode installs a smaller package:
 
 Normal Dittobot use does not run or load the scripts or references.
 
-## Build A Local Plugin Package
+## GitHub CLI Install
+
+GitHub CLI's skill commands are useful when you want an explicit release pin:
 
 ```bash
-python3 scripts/build_plugin.py
-python3 scripts/check_plugin_package.py dist/dittobot-plugin --version 0.2.0
+gh skill install RegionallyFamous/dittobot dittobot@v0.2.0 --agent codex --scope user
 ```
 
-The generated package lives in `dist/dittobot-plugin` and is ignored by git. It contains `.codex-plugin/plugin.json`, Codex UI metadata, original Dittobot icon assets, and the installable skill under `skills/dittobot/`.
+To install the newest repo state instead of a tagged release, omit the version:
 
-## Discovery Options
+```bash
+gh skill install RegionallyFamous/dittobot dittobot --agent codex --scope user
+```
 
-The best install path is not always the best discovery path.
+## Uploadable Skill ZIP
 
-- **`$skill-installer` from Codex** is the best immediate public path for everyone. It lets the user ask Codex to install the GitHub repo instead of sending them into Terminal.
-- **GitHub plus terminal installer** is the best fallback. It is controlled by this repo, does not use `sudo`, and can be inspected before running.
-- **Codex plugin packaging** is the right direction for reusable Codex distribution. Dittobot already has a plugin package builder, so a future release can ship a tested plugin bundle or marketplace entry without changing the skill itself.
-- **agentskill.sh-style directories** are worth submitting to because they can import `SKILL.md` files from GitHub, show security signals, and sync from the repo. Treat them as discovery, not the source of truth.
-- **skills.sh-style directories** are also worth supporting. They make skills searchable and can install from GitHub with an `npx` command, but third-party directories cannot guarantee every listed skill is good or safe.
+Download `dittobot-skill-v0.2.0.zip` from the [v0.2.0 release](https://github.com/RegionallyFamous/dittobot/releases/tag/v0.2.0). Use this for skill surfaces that support local ZIP uploads.
 
-Recommended order:
+Verify the asset:
 
-1. Lead with `$skill-installer` in Codex.
-2. Keep the GitHub repo and terminal installer as the fallback.
-3. Submit the repo to agentskill.sh so people can find it by name and category.
-4. Let skills.sh index/install it from GitHub once people use `npx skills add RegionallyFamous/dittobot`.
-5. Publish a Codex plugin package or marketplace entry when the plugin install flow is smoother than the current skill install flow.
+```bash
+gh release download v0.2.0 --repo RegionallyFamous/dittobot --pattern 'dittobot-skill-v0.2.0.zip' --pattern 'SHA256SUMS'
+grep 'dittobot-skill-v0.2.0.zip' SHA256SUMS | shasum -a 256 -c -
+```
 
-## Directory Status
+## Build Local Release Packages
 
-Checked on June 2, 2026:
+```bash
+python3 scripts/build_plugin.py --version 0.2.0
+python3 scripts/check_plugin_package.py dist/dittobot-plugin --version 0.2.0
+python3 scripts/build_skill_zip.py --version 0.2.0
+python3 scripts/check_skill_zip.py dist/dittobot-skill-v0.2.0.zip
+python3 scripts/build_plugin_zip.py dist/dittobot-plugin --version 0.2.0
+python3 scripts/check_plugin_zip.py dist/dittobot-plugin-v0.2.0.zip --version 0.2.0
+```
 
-| Directory | Status | Notes |
-| --- | --- | --- |
-| agentskill.sh | Live | Imported from GitHub and appears in search as `RegionallyFamous / dittobot` with a quality score of 100. |
-| skills.re | Live | Submitted from GitHub and listed at `skills.re/skills/RegionallyFamous/dittobot/dittobot`. |
-| Skillstore | Processing | Submission accepted; security audit/review workflow started with one estimated skill. |
-| AwesomeSkills.dev | Manual captcha required | The form accepts the GitHub URL, but Cloudflare Turnstile keeps the final submit disabled until a human solves it. |
-| SkillsMD | Submitter email required | The site has a submit modal, but it asks for an email address. |
-| OmniSkill | Blocked by site API | The submit API returned a 403 restricted-network response. |
-| OpenAgentSkill | Blocked for now | The submit form requires at least 3 GitHub stars. |
-| skills.sh | No direct submit form found | Best path is to let usage index it via `npx skills add RegionallyFamous/dittobot`. |
+The plugin package contains `.codex-plugin/plugin.json`, Codex UI metadata, icon assets, and the installable skill under `skills/dittobot/`.
 
-Reference links:
-
-- [OpenAI Codex skills](https://developers.openai.com/codex/skills)
-- [OpenAI Codex plugins](https://developers.openai.com/codex/plugins)
-- [OpenAI plugin build guide](https://developers.openai.com/codex/plugins/build)
-- [agentskill.sh submit](https://agentskill.sh/submit)
-- [agentskill.sh Dittobot listing](https://agentskill.sh/@regionallyfamous/dittobot)
-- [skills.re Dittobot listing](https://skills.re/skills/RegionallyFamous/dittobot/dittobot)
-- [Skillstore submit](https://skillstore.io/submit)
-- [AwesomeSkills.dev submit](https://www.awesomeskills.dev/en/submit)
-- [SkillsMD](https://skillsmd.dev/)
-- [skills.sh docs](https://www.skills.sh/docs)
+Discovery directories, third-party listings, and marketplace notes live on [Distribution](Distribution).

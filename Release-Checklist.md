@@ -25,6 +25,11 @@ python3 scripts/failure_fixture.py --case-id fixture_case_01 --source "[[keep: 1
 python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator ""
 python3 scripts/check_plugin_package.py dist/dittobot-plugin --version "$PLUGIN_VERSION"
 python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION"
+python3 scripts/build_skill_zip.py --version "$PLUGIN_VERSION"
+python3 scripts/check_skill_zip.py "dist/dittobot-skill-v$PLUGIN_VERSION.zip"
+python3 scripts/build_plugin_zip.py dist/dittobot-plugin --version "$PLUGIN_VERSION"
+python3 scripts/check_plugin_zip.py "dist/dittobot-plugin-v$PLUGIN_VERSION.zip" --version "$PLUGIN_VERSION"
+python3 scripts/write_checksums.py "dist/dittobot-skill-v$PLUGIN_VERSION.zip" "dist/dittobot-plugin-v$PLUGIN_VERSION.zip"
 python3 -m py_compile scripts/*.py
 tmpdir="$(mktemp -d)"
 mkdir -p "$tmpdir/codex-skills"
@@ -86,6 +91,27 @@ git push origin "v$PLUGIN_VERSION"
 
 ## 8. Create The GitHub Release
 
-Attach or quote the deterministic scorecard. Mention live smoke tests separately from deterministic release proof.
+Build the public scorecard asset:
+
+```bash
+PLUGIN_VERSION=0.2.0
+python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION" --format json > "dist/dittobot-scorecard-v$PLUGIN_VERSION.json"
+python3 scripts/write_checksums.py "dist/dittobot-skill-v$PLUGIN_VERSION.zip" "dist/dittobot-plugin-v$PLUGIN_VERSION.zip" "dist/dittobot-scorecard-v$PLUGIN_VERSION.json"
+```
+
+Create the release:
+
+```bash
+PLUGIN_VERSION=0.2.0
+gh release create "v$PLUGIN_VERSION" \
+  "dist/dittobot-skill-v$PLUGIN_VERSION.zip" \
+  "dist/dittobot-plugin-v$PLUGIN_VERSION.zip" \
+  "dist/dittobot-scorecard-v$PLUGIN_VERSION.json" \
+  dist/SHA256SUMS \
+  --title "Dittobot v$PLUGIN_VERSION" \
+  --notes-file release-notes.md
+```
+
+Mention live smoke tests separately from deterministic release proof.
 
 `main` may be ahead of the latest tagged release. Use releases when you want a stable install point; use `main` when you want the newest improvements.
