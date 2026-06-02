@@ -7,6 +7,8 @@ Dittobot has two proof surfaces:
 
 Do not confuse them. The deterministic scorecard is reproducible release proof. Live eval is a bounded smoke test against one model/API configuration.
 
+The deterministic scorecard proves rule-following, not literary taste. It checks the constraints Dittobot claims to protect: facts, uncertainty, length, format, package integrity, and anti-generic behavior.
+
 ## Inspect Cases Without API Calls
 
 ```bash
@@ -64,7 +66,7 @@ python3 scripts/scorecard.py
 For plugin package checks:
 
 ```bash
-PLUGIN_VERSION=0.2.0
+PLUGIN_VERSION=0.2.1
 python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator ""
 python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION"
 ```
@@ -92,4 +94,3 @@ python3 scripts/scorecard.py --transcript live-eval-results.local.jsonl --public
 ```
 
 Custom API URLs are blocked unless you pass `--allow-custom-api-url`. Do that only for endpoints you trust with your bearer token and sample text.
-

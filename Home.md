@@ -6,6 +6,8 @@ Dittobot's public promise is simple: paste messy writing and get a tighter versi
 
 ## Pages
 
+If you only want rewrites, use [Install](Install). If you want to inspect the quality claims, start with [Validation](Validation), [Dittobot Lab](Dittobot-Lab), and [Voice Profiles](Voice-Profiles).
+
 - [Install](Install): one-line install, pinned installs, release ZIPs, clone, symlink, copy install, verify, and local package builds.
 - [Distribution](Distribution): directory listings, release assets, plugin packaging direction, and third-party discovery status.
 - [Validation](Validation): deterministic regression checks, compile checks, install checks, and expected results.

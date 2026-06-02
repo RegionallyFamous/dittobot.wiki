@@ -5,10 +5,11 @@ The best install path is not always the best discovery path. Installation should
 ## Current Public Paths
 
 - **Codex `$skill-installer`:** fastest setup from inside Codex.
-- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot dittobot@v0.2.0 --agent codex --scope user`.
-- **Release ZIP:** `dittobot-skill-v0.2.0.zip` is attached to the GitHub release for upload-style skill surfaces.
-- **Terminal installer:** controlled by this repo, inspectable, no `sudo`, and useful when `$skill-installer` is unavailable.
-- **Plugin ZIP:** `dittobot-plugin-v0.2.0.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/dittobot skills/dittobot --agent codex --scope user --pin v0.2.1`.
+- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/dittobot --ref v0.2.1`.
+- **Release ZIP:** `dittobot-skill-v0.2.1.zip` is attached to the GitHub release for upload-style skill surfaces.
+- **Terminal installer:** release-pinned by default, inspectable, no `sudo`, optional archive SHA verification, and useful when `$skill-installer` is unavailable.
+- **Plugin ZIP:** `dittobot-plugin-v0.2.1.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
 
 ## Directory Status
 
@@ -27,7 +28,14 @@ Checked on June 2, 2026:
 
 ## Plugin Direction
 
-OpenAI currently frames skills as the authoring format and plugins as the reusable distribution unit for Codex workflows. Self-serve public plugin directory publishing is not available yet, so Dittobot ships checked plugin ZIPs and a local plugin builder while the public distribution path matures.
+OpenAI currently frames skills as the authoring format and plugins as the reusable distribution unit for Codex workflows. Self-serve public plugin directory publishing is not available yet, so Dittobot ships checked plugin ZIPs, a repo marketplace file at `.agents/plugins/marketplace.json`, a root plugin manifest at `.codex-plugin/plugin.json`, and a one-command release builder while the public distribution path matures.
+
+For release builds:
+
+```bash
+python3 scripts/build_release_assets.py --version 0.2.1
+python3 scripts/check_release_assets.py dist/release-v0.2.1 --version 0.2.1
+```
 
 ## Reference Links
 

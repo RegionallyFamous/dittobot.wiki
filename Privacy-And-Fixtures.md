@@ -4,7 +4,7 @@ Voice samples are personal. Bad rewrites can contain customer data, secrets, leg
 
 ## Public Rule
 
-Do not publish anyone's samples unless every person represented in them is comfortable with publication.
+Do not publish another person's samples unless you have explicit permission and have redacted sensitive details.
 
 Keep local drafts and profiles in ignored files:
 
@@ -54,4 +54,3 @@ python3 scripts/redact_case.py \
 ## Transcript Privacy
 
 Saved live-eval transcripts must use `.local.jsonl`. They store hashes by default. Only use `--save-raw-source` or `--save-raw-output` when the text is safe to keep locally.
-

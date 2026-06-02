@@ -7,6 +7,7 @@ Dittobot's main quality check is deterministic and model-free. The release suite
 ```bash
 python3 scripts/validate_skill.py
 python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
+python3 scripts/check_marketplace.py --version 0.2.1
 python3 scripts/regression_100.py
 python3 -m py_compile scripts/*.py
 ```
@@ -16,6 +17,7 @@ Expected results include:
 ```text
 Skill repo validation passed.
 Public copy check passed.
+Marketplace check passed.
 VALIDATOR SELF-TESTS: PASS
 TOTAL: 100/100 passed
 ```
@@ -64,10 +66,9 @@ python3 scripts/failure_fixture.py \
 ## Package And Install Checks
 
 ```bash
-PLUGIN_VERSION=0.2.0
-python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator ""
-python3 scripts/check_plugin_package.py dist/dittobot-plugin --version "$PLUGIN_VERSION"
-python3 scripts/scorecard.py --plugin-dir dist/dittobot-plugin --version "$PLUGIN_VERSION"
+PLUGIN_VERSION=0.2.1
+python3 scripts/build_release_assets.py --version "$PLUGIN_VERSION"
+python3 scripts/check_release_assets.py "dist/release-v$PLUGIN_VERSION" --version "$PLUGIN_VERSION"
 
 tmpdir="$(mktemp -d)"
 mkdir -p "$tmpdir/codex-skills"
@@ -85,4 +86,4 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-on
 
 ## What The Suite Covers
 
-The 100 primary fixtures cover corporate slop, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, and no-dash constraints.
+The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, and no-dash constraints.
