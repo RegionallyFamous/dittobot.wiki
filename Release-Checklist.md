@@ -83,6 +83,13 @@ python3 scripts/build_plugin.py --version "$PLUGIN_VERSION" --validator path/to/
 
 ## 7. Tag The Release
 
+Confirm GitHub's skill publisher is warning-free and the release-tag ruleset is active:
+
+```bash
+gh skill publish --dry-run skills
+gh api repos/RegionallyFamous/dittobot/rulesets --jq '.[] | select(.target == "tag") | .name'
+```
+
 ```bash
 PLUGIN_VERSION=0.2.0
 git tag -a "v$PLUGIN_VERSION" -m "Dittobot v$PLUGIN_VERSION"
