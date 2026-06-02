@@ -76,6 +76,11 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot"
 python3 scripts/install.py --install-dir "$tmpdir/codex-skills/dittobot-installed"
 python3 scripts/install.py --copy --install-dir "$tmpdir/codex-skills/dittobot-installed-copy"
 python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-installed-copy"
+bash -n install.sh
+archive="$tmpdir/dittobot.tar.gz"
+tar -czf "$archive" --exclude .git --exclude dist -C "$(dirname "$PWD")" "$(basename "$PWD")"
+DITTOBOT_ARCHIVE_URL="file://$archive" bash install.sh --install-dir "$tmpdir/codex-skills/dittobot-one-line"
+python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/dittobot-one-line"
 ```
 
 ## What The Suite Covers

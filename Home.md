@@ -6,7 +6,7 @@ Dittobot's public promise is simple: paste messy writing and get a tighter versi
 
 ## Pages
 
-- [Install](Install): clone, symlink, copy install, verify, and build a local plugin package.
+- [Install](Install): one-line install, clone, symlink, copy install, verify, plugin package, and discovery options.
 - [Validation](Validation): deterministic regression checks, compile checks, install checks, and expected results.
 - [Dittobot Lab](Dittobot-Lab): model-free rewrite audits, rewrite reports, case scaffolding, and local probes.
 - [Voice Profiles](Voice-Profiles): reusable taste profiles, fact fences, and boundary rules.
