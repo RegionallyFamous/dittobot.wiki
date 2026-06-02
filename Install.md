@@ -8,7 +8,7 @@
 
 ## Recommended Install From Codex
 
-This is the normal path for people who do not want to learn git before fixing a sentence. Open Codex and paste:
+This is the normal path. Open Codex and paste:
 
 ```text
 Use $skill-installer to install Dittobot from GitHub repo RegionallyFamous/dittobot. Use path "." and install it as "dittobot".
@@ -128,7 +128,7 @@ The generated package lives in `dist/dittobot-plugin` and is ignored by git. It 
 
 The best install path is not always the best discovery path.
 
-- **`$skill-installer` from Codex** is the best immediate public path for non-developers. It lets the user ask Codex to install the GitHub repo instead of sending them into Terminal.
+- **`$skill-installer` from Codex** is the best immediate public path for everyone. It lets the user ask Codex to install the GitHub repo instead of sending them into Terminal.
 - **GitHub plus terminal installer** is the best fallback. It is controlled by this repo, does not use `sudo`, and can be inspected before running.
 - **Codex plugin packaging** is the right direction for reusable Codex distribution. Dittobot already has a plugin package builder, so a future release can ship a tested plugin bundle or marketplace entry without changing the skill itself.
 - **agentskill.sh-style directories** are worth submitting to because they can import `SKILL.md` files from GitHub, show security signals, and sync from the repo. Treat them as discovery, not the source of truth.
@@ -140,4 +140,32 @@ Recommended order:
 2. Keep the GitHub repo and terminal installer as the fallback.
 3. Submit the repo to agentskill.sh so people can find it by name and category.
 4. Let skills.sh index/install it from GitHub once people use `npx skills add RegionallyFamous/dittobot`.
-5. Publish a Codex plugin package or marketplace entry when the plugin install flow is smoother for non-developers than the current skill install flow.
+5. Publish a Codex plugin package or marketplace entry when the plugin install flow is smoother than the current skill install flow.
+
+## Directory Status
+
+Checked on June 2, 2026:
+
+| Directory | Status | Notes |
+| --- | --- | --- |
+| agentskill.sh | Live | Imported from GitHub and appears in search as `RegionallyFamous / dittobot` with a quality score of 100. |
+| skills.re | Live | Submitted from GitHub and listed at `skills.re/skills/RegionallyFamous/dittobot/dittobot`. |
+| Skillstore | Processing | Submission accepted; security audit/review workflow started with one estimated skill. |
+| AwesomeSkills.dev | Manual captcha required | The form accepts the GitHub URL, but Cloudflare Turnstile keeps the final submit disabled until a human solves it. |
+| SkillsMD | Submitter email required | The site has a submit modal, but it asks for an email address. |
+| OmniSkill | Blocked by site API | The submit API returned a 403 restricted-network response. |
+| OpenAgentSkill | Blocked for now | The submit form requires at least 3 GitHub stars. |
+| skills.sh | No direct submit form found | Best path is to let usage index it via `npx skills add RegionallyFamous/dittobot`. |
+
+Reference links:
+
+- [OpenAI Codex skills](https://developers.openai.com/codex/skills)
+- [OpenAI Codex plugins](https://developers.openai.com/codex/plugins)
+- [OpenAI plugin build guide](https://developers.openai.com/codex/plugins/build)
+- [agentskill.sh submit](https://agentskill.sh/submit)
+- [agentskill.sh Dittobot listing](https://agentskill.sh/@regionallyfamous/dittobot)
+- [skills.re Dittobot listing](https://skills.re/skills/RegionallyFamous/dittobot/dittobot)
+- [Skillstore submit](https://skillstore.io/submit)
+- [AwesomeSkills.dev submit](https://www.awesomeskills.dev/en/submit)
+- [SkillsMD](https://skillsmd.dev/)
+- [skills.sh docs](https://www.skills.sh/docs)
