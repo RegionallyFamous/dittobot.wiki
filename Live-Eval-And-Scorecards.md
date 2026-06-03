@@ -7,7 +7,7 @@ Youish has two proof surfaces:
 
 Do not confuse them. The deterministic scorecard is reproducible release proof. Live eval is a bounded smoke test against one model/API configuration.
 
-The deterministic scorecard proves rule-following, not literary taste. It checks the constraints Youish claims to protect: facts, uncertainty, length, format, package integrity, and anti-generic behavior.
+The deterministic scorecard proves rule-following, not literary taste. It checks the constraints Youish claims to protect: better structure, concision, facts, uncertainty, format, package integrity, and anti-generic behavior.
 
 ## Inspect Cases Without API Calls
 

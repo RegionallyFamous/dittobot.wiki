@@ -42,7 +42,7 @@ You should get a cleaned-up rewrite, not setup instructions.
 Use this if you prefer Terminal or if `$skill-installer` is not available:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.0/install.sh | YOUISH_REF=v0.3.0 bash
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.12/install.sh | YOUISH_REF=v0.3.12 bash
 ```
 
 The script downloads the tagged GitHub archive, installs a copy into the Codex user skills folder, backs up an existing Youish install if needed, and runs the install verifier. It does not use `sudo`.
@@ -56,15 +56,15 @@ curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/main/instal
 If you want to inspect the script first:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.0/install.sh
+curl -fsSLO https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.12/install.sh
 less install.sh
-YOUISH_REF=v0.3.0 bash install.sh
+YOUISH_REF=v0.3.12 bash install.sh
 ```
 
 To install somewhere custom:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.0/install.sh | YOUISH_REF=v0.3.0 bash -s -- --install-dir "$HOME/.agents/skills/youish"
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.12/install.sh | YOUISH_REF=v0.3.12 bash -s -- --install-dir "$HOME/.agents/skills/youish"
 ```
 
 ## Clone
@@ -140,7 +140,7 @@ Normal Youish use does not run or load the scripts or references.
 GitHub CLI's skill commands are useful when you want an explicit release pin:
 
 ```bash
-gh skill install RegionallyFamous/youish youish --agent codex --scope user --pin v0.3.0
+gh skill install RegionallyFamous/youish youish --agent codex --scope user --pin v0.3.12
 ```
 
 To install the newest repo state instead of a tagged release, omit the version:
@@ -162,7 +162,7 @@ Use `gh skill update --unpin youish` only when you want the install to move to t
 Youish also ships repo plugin marketplace metadata. This is useful for Codex CLI/plugin users who want the plugin package rather than just the direct skill install.
 
 ```bash
-codex plugin marketplace add RegionallyFamous/youish --ref v0.3.0
+codex plugin marketplace add RegionallyFamous/youish --ref v0.3.12
 codex plugin marketplace list
 codex plugin add youish@youish
 ```
@@ -181,20 +181,20 @@ Use this when your environment already speaks the open skills format or when you
 
 ## Uploadable Skill ZIP
 
-Download `youish-skill-v0.3.0.zip` from the [v0.3.0 release](https://github.com/RegionallyFamous/youish/releases/tag/v0.3.0). Use this for skill surfaces that support local ZIP uploads.
+Download `youish-skill-v0.3.12.zip` from the [v0.3.12 release](https://github.com/RegionallyFamous/youish/releases/tag/v0.3.12). Use this for skill surfaces that support local ZIP uploads.
 
 Verify the asset:
 
 ```bash
-gh release download v0.3.0 --repo RegionallyFamous/youish --pattern 'youish-skill-v0.3.0.zip' --pattern 'SHA256SUMS'
-grep 'youish-skill-v0.3.0.zip' SHA256SUMS | shasum -a 256 -c -
+gh release download v0.3.12 --repo RegionallyFamous/youish --pattern 'youish-skill-v0.3.12.zip' --pattern 'SHA256SUMS'
+grep 'youish-skill-v0.3.12.zip' SHA256SUMS | shasum -a 256 -c -
 ```
 
 ## Build Local Release Packages
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.3.0
-python3 scripts/check_release_assets.py dist/release-v0.3.0 --version 0.3.0
+python3 scripts/build_release_assets.py --version 0.3.12
+python3 scripts/check_release_assets.py dist/release-v0.3.12 --version 0.3.12
 ```
 
 The release directory contains the skill ZIP, plugin ZIP, public scorecard JSON, and `SHA256SUMS`. The plugin package contains `.codex-plugin/plugin.json`, Codex UI metadata, icon assets, and the installable skill under `skills/youish/`.

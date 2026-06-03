@@ -2,7 +2,13 @@
 
 This wiki holds the operational material for Youish so the repo README can stay focused on why the skill matters and what it looks like in process.
 
-Youish's public promise is simple: paste messy writing and get a tighter version that still sounds like the writer. The pages here cover the mechanics behind that promise.
+Youish's public promise is simple: paste messy writing and get a better, tighter version that still sounds like the writer. The pages here cover the mechanics behind that promise.
+
+The runtime hierarchy is:
+
+1. Make the writing better.
+2. Make it concise.
+3. Preserve the writer's voice inside that standard.
 
 ## Pages
 

@@ -2,12 +2,18 @@
 
 Youish's main quality check is deterministic and model-free. The release suite should pass before publishing changes.
 
+The current quality hierarchy is:
+
+1. Better writing: clearer point, stronger structure, real reader action.
+2. Concision: no padded rewrites, no voice-marker hoarding.
+3. Voice: preserve the best source markers inside that standard.
+
 ## Core Checks
 
 ```bash
 python3 scripts/validate_skill.py
 python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
-python3 scripts/check_marketplace.py --version 0.3.0
+python3 scripts/check_marketplace.py --version 0.3.12
 python3 scripts/regression_100.py
 python3 -m py_compile scripts/*.py
 ```
@@ -66,7 +72,7 @@ python3 scripts/failure_fixture.py \
 ## Package And Install Checks
 
 ```bash
-PLUGIN_VERSION=0.3.0
+PLUGIN_VERSION=0.3.12
 python3 scripts/build_release_assets.py --version "$PLUGIN_VERSION"
 python3 scripts/check_release_assets.py "dist/release-v$PLUGIN_VERSION" --version "$PLUGIN_VERSION"
 
@@ -86,4 +92,4 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish-one-
 
 ## What The Suite Covers
 
-The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, and no-dash constraints.
+The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, no-dash constraints, word caps, best-marker selection, and voice-hoarding failures.
