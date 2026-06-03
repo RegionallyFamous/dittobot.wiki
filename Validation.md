@@ -28,7 +28,7 @@ VALIDATOR SELF-TESTS: PASS
 TOTAL: 100/100 passed
 ```
 
-`public_copy_check.py` is repo-only release hygiene. It protects the README and repo description from stiff marketing mush, missing in-process examples, and awkward public phrases such as "committee paste." It is intentionally not part of the installed skill package.
+`public_copy_check.py` is repo-only release hygiene. It protects the README and repo description from stiff marketing language, missing in-process examples, and public-copy phrases we have already rejected. It is intentionally not part of the installed skill package.
 
 ## Lab Tool Smoke Checks
 
@@ -93,3 +93,29 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish-one-
 ## What The Suite Covers
 
 The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, no-dash constraints, word caps, best-marker selection, and voice-hoarding failures.
+
+## Proof Matrix
+
+This does not prove literary taste. It proves Youish keeps the constraints it claims to protect.
+
+| Promise | How It Is Tested |
+| --- | --- |
+| Improve the writing | Editorial-lift, thought-dump, reader-action, and source-only artifact contracts. |
+| Keep rewrites concise | Concision fixtures, word caps, max-ratio checks, and padded-output mutations. |
+| Keep the user's voice | Voice marker fixtures, profile contracts, and mutation tests that remove keeper phrases. |
+| Preserve facts and claims | Protected fact checks, required claims, forbidden assertions, numeric drift checks. |
+| Preserve uncertainty | Legal and technical cases that fail if `maybe` becomes false certainty. |
+| Preserve exact quotes and identity markers | Quote and identity contracts for punctuation, diacritics, pronouns, protected names, and source-specific phrasing. |
+| Refuse invented details | Unsupported detail markers, invented numbers, and unsupported entity detection. |
+| Avoid generic AI polish | Buzzword checks plus pattern tests for shiny but empty phrasing. |
+| Avoid under-editing | Editorial-lift contracts fail near-copy rewrites when the draft needs a clearer thesis, stronger structure, or sharper stakes. |
+| Avoid timid rewrites | Timidity contracts catch unsupported hedges, buried theses, and missing strongest source-supported claims. |
+| Keep rewrites forceful and tight | Combined contracts fail rewrites that are too close to the source, too long, too bland, or too politely defanged. |
+| Keep the best voice marker | Preferred-marker checks fail rewrites that keep a weaker colorful phrase while dropping the line that actually carried the voice. |
+| Avoid voice hoarding | Voice-budget contracts require texture-rich rewrites to choose the best source markers instead of keeping every funny line. |
+| Respect constraints | Exact word count, no-dash, format, wrapper, and paragraph-shape checks. |
+| Keep requested output shape | Format contracts for options, option diversity, greetings, signoffs, diagnosis-only responses, code fences, and line prefixes. |
+| Turn notes into usable text | Source-only thought-dump cases with artifact cleanup and reader-action checks. |
+| Keep scorecards honest | Transcript integrity checks recompute from raw output, reject unproven passing records, and distinguish partial suites from complete public scores. |
+
+The scorecard is intentionally boring: full-suite gates, stable failure codes, hashes, package checks, marketplace checks, and public-safe reporting. Taste up front. Receipts in the back.

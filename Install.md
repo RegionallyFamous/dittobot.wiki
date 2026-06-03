@@ -67,6 +67,12 @@ To install somewhere custom:
 curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.12/install.sh | YOUISH_REF=v0.3.12 bash -s -- --install-dir "$HOME/.agents/skills/youish"
 ```
 
+For a deterministic release-asset install, pull the published skill ZIP and verify it against `SHA256SUMS`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RegionallyFamous/youish/v0.3.12/install.sh | YOUISH_REF=v0.3.12 YOUISH_SOURCE=release-zip bash
+```
+
 ## Clone
 
 Use this path if you want to edit Youish, run the full test suite, or keep a live symlinked checkout.
@@ -76,12 +82,18 @@ git clone https://github.com/RegionallyFamous/youish.git
 cd youish
 ```
 
-## Install Into Codex
+## Install Into Codex From A Clone
 
-Codex's current documented user skill folder is `~/.agents/skills`. The installer backs up an existing `~/.agents/skills/youish`, creates a symlink by default, and runs the install verifier.
+The repo installer defaults to `$CODEX_HOME/skills/youish`, or `~/.codex/skills/youish` when `CODEX_HOME` is unset. It backs up an existing Youish install, creates a symlink by default, and runs the install verifier.
 
 ```bash
 python3 scripts/install.py
+```
+
+Some Codex environments read user skills from `~/.agents/skills`. Use an explicit install directory when that is the active folder on your machine:
+
+```bash
+python3 scripts/install.py --install-dir "$HOME/.agents/skills/youish"
 ```
 
 Use `--copy` if you cannot or do not want to symlink. Copy installs include only the installable skill package files.
@@ -92,7 +104,7 @@ python3 scripts/install.py --copy
 
 Symlinks are preferred because they prevent drift. If you use a copy install, rerun the installer after updates so stale package files are replaced cleanly.
 
-## Manual Symlink Install
+## Manual Symlink Install For `.agents`
 
 ```bash
 mkdir -p ~/.agents/skills
@@ -122,7 +134,7 @@ Installed skill matches repo (copy): ...
 
 ## What Gets Installed
 
-The `$skill-installer` path installs the GitHub repo root as the skill folder. That is intentionally simple: it gives Codex the `SKILL.md`, metadata, references, scripts, README, and repo docs in one download.
+The `$skill-installer` prompt above asks for `skills/youish`, the mirrored runtime package. That gives Codex the `SKILL.md`, metadata, references, scripts, and assets without requiring a clone.
 
 The terminal installer's copy mode installs a smaller package:
 

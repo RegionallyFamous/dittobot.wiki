@@ -4,13 +4,11 @@ This wiki holds the operational material for Youish so the repo README can stay 
 
 Youish's public promise is simple: paste messy writing and get a better, tighter version that still sounds like the writer. The pages here cover the mechanics behind that promise.
 
-The runtime hierarchy is:
+The editing hierarchy is:
 
 1. Make the writing better.
 2. Make it concise.
 3. Preserve the writer's voice inside that standard.
-
-## Pages
 
 ## Most Users Only Need This
 
@@ -28,9 +26,11 @@ Use $youish on this:
 [paste the messy draft]
 ```
 
-That is the product. The rest of this wiki is the receipts drawer: validation, packaging, release checks, and failure-proofing.
+That is the product. The rest of this wiki covers validation, packaging, release checks, and failure-proofing.
 
 If you only want rewrites, use [Install](Install). If you want to inspect the quality claims, start with [Validation](Validation), [Youish Lab](Youish-Lab), and [Voice Profiles](Voice-Profiles).
+
+## Pages
 
 - [Install](Install): one-line install, pinned installs, release ZIPs, clone, symlink, copy install, verify, and local package builds.
 - [Distribution](Distribution): directory listings, release assets, plugin packaging direction, and third-party discovery status.
@@ -40,6 +40,7 @@ If you only want rewrites, use [Install](Install). If you want to inspect the qu
 - [Privacy And Fixtures](Privacy-And-Fixtures): redacting bad rewrites and keeping private drafts out of public tests.
 - [Live Eval And Scorecards](Live-Eval-And-Scorecards): optional model smoke tests, replay, reports, and public scorecards.
 - [Release Checklist](Release-Checklist): the practical sequence for validating, packaging, tagging, and releasing.
+- [Research Thread](Research-Thread): research notes behind Youish's taste, voice, and validation choices.
 
 ## Principle
 
