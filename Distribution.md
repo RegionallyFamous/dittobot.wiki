@@ -5,12 +5,12 @@ The best install path is not always the best discovery path. Installation should
 ## Current Public Paths
 
 - **Codex `$skill-installer`:** fastest setup from inside Codex.
-- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/youish youish --agent codex --scope user --pin v0.3.12`.
-- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/youish --ref v0.3.12`, then `codex plugin add youish@youish`.
+- **GitHub CLI skill install:** best terminal path for pinned installs, e.g. `gh skill install RegionallyFamous/youish youish --agent codex --scope user --pin v0.3.13`.
+- **Codex plugin marketplace source:** repo-backed plugin source via `codex plugin marketplace add RegionallyFamous/youish --ref v0.3.13`, then `codex plugin add youish@youish`.
 - **Open skills CLI:** broader skill-ecosystem path via `npx skills add RegionallyFamous/youish`.
-- **Release ZIP:** `youish-skill-v0.3.12.zip` is attached to the GitHub release for upload-style skill surfaces.
+- **Release ZIP:** `youish-skill-v0.3.13.zip` is attached to the GitHub release for upload-style skill surfaces.
 - **Terminal installer:** release-pinned by default, inspectable, no `sudo`, optional archive SHA verification, and useful when `$skill-installer` is unavailable.
-- **Plugin ZIP:** `youish-plugin-v0.3.12.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
+- **Plugin ZIP:** `youish-plugin-v0.3.13.zip` is attached to the GitHub release for plugin packaging experiments and future plugin distribution paths.
 - **Immutable GitHub releases:** enabled for the repo so published release assets cannot be silently replaced.
 
 ## Directory Status
@@ -26,7 +26,7 @@ Point-in-time status checked on June 3, 2026. Re-check before citing this table 
 | SkillsMD | Submitter email required | The site has a submit modal, but it asks for an email address. |
 | OmniSkill | Blocked by site API | The submit API returned a 403 restricted-network response. |
 | OpenAgentSkill | Blocked for now | The submit form requires at least 3 GitHub stars. |
-| GitHub skill search | Preview works; search still sparse | `gh skill preview RegionallyFamous/youish youish@v0.3.12` works. `gh skill search youish --owner RegionallyFamous` returned no rows on June 3, 2026. |
+| GitHub skill search | Preview works; search still sparse | `gh skill preview RegionallyFamous/youish youish@v0.3.13` works. `gh skill search youish --owner RegionallyFamous` returned no rows on June 3, 2026. |
 | skills.sh | Direct page works; search API still sparse | The direct page returns HTTP 200. `https://skills.sh/api/search?q=youish` returned zero skills on June 3, 2026. |
 
 ## Skills.sh Listing
@@ -58,8 +58,8 @@ OpenAI currently frames skills as the authoring format and plugins as the reusab
 For release builds:
 
 ```bash
-python3 scripts/build_release_assets.py --version 0.3.12
-python3 scripts/check_release_assets.py dist/release-v0.3.12 --version 0.3.12
+python3 scripts/build_release_assets.py --version 0.3.13
+python3 scripts/check_release_assets.py dist/release-v0.3.13 --version 0.3.13
 ```
 
 ## Reference Links

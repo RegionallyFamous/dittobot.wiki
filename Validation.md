@@ -13,7 +13,7 @@ The current quality hierarchy is:
 ```bash
 python3 scripts/validate_skill.py
 python3 scripts/public_copy_check.py --description "Paste messy notes. Get sharp rewrites that sound like you on a good day."
-python3 scripts/check_marketplace.py --version 0.3.12
+python3 scripts/check_marketplace.py --version 0.3.13
 python3 scripts/regression_100.py
 python3 -m py_compile scripts/*.py
 ```
@@ -72,7 +72,7 @@ python3 scripts/failure_fixture.py \
 ## Package And Install Checks
 
 ```bash
-PLUGIN_VERSION=0.3.12
+PLUGIN_VERSION=0.3.13
 python3 scripts/build_release_assets.py --version "$PLUGIN_VERSION"
 python3 scripts/check_release_assets.py "dist/release-v$PLUGIN_VERSION" --version "$PLUGIN_VERSION"
 
@@ -92,7 +92,13 @@ python3 scripts/check_install.py --install-dir "$tmpdir/codex-skills/youish-one-
 
 ## What The Suite Covers
 
-The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, no-dash constraints, word caps, best-marker selection, and voice-hoarding failures.
+The 100 primary fixtures cover corporate filler, blunt Slack, legal precision, apologies, concision, odd voice, technical notes, unsupported claims, sensitive writing, messy thought dumps, reusable profile boundaries, format preservation, diagnosis-only requests, exact word counts, no-dash constraints, word caps, best-marker selection, and voice-hoarding failures. Contract tests also cover anti-no-op rewrites: raw passthrough, near-copy edits, padded edits, timid edits, voice hoarding, and dropped best markers.
+
+## Lightweight Taste Loop
+
+Before a taste-sensitive release, run 5-10 ugly public-safe prompts through Youish. Judge each output by the simple standard: better, tighter, still mine.
+
+Use synthetic prompts first: buried ask, timid argument, repetitive rant, bloated announcement, weak ending, polite boundary, generic cleanup, and docs/strategy argument. If an output feels too timid, too long, too generic, or too close to the source, turn the miss into a redacted fixture or contract test before release.
 
 ## Proof Matrix
 
